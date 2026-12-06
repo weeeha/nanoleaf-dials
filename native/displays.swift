@@ -8,6 +8,11 @@
 //   displays lock              -> lock the screen now (same as Apple menu > Lock Screen)
 //   displays power             -> sleep all displays, or wake them if the main one is asleep;
 //                                 prints {"asleep":true|false} for the state it asked for
+//   displays icons [toggle]    -> desktop icons through the Hide Icons app's
+//                                 "Toggle Desktop Icons" service; prints {"hidden":true|false}
+//   displays dark [toggle]     -> macOS dark mode (SkyLight, no Automation prompt);
+//                                 prints {"dark":true|false}
+import AppKit
 import CoreGraphics
 import Foundation
 import IOKit.pwr_mgt
@@ -78,7 +83,39 @@ case "power":
     print("{\"asleep\":true}")
     exit(p.terminationStatus)
   }
+case "icons":
+  // Hide Icons (com.entonos.HideIcons) is sandboxed, so its saved state is out
+  // of reach. Its cover windows tell instead: they sit above the desktop-icon
+  // layer while icons are hidden and below it while they show.
+  func hidden() -> Bool {
+    let iconLevel = Int(CGWindowLevelForKey(.desktopIconWindow))
+    let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+    return list.contains { ($0["kCGWindowOwnerName"] as? String) == "Hide Icons" && (($0["kCGWindowLayer"] as? Int) ?? Int.min) > iconLevel }
+  }
+  if args.count > 2 && args[2] == "toggle" {
+    let before = hidden()
+    guard NSPerformService("Toggle Desktop Icons", NSPasteboard(name: NSPasteboard.Name("nanoleaf-dials"))) else {
+      FileHandle.standardError.write("Hide Icons service not available\n".data(using: .utf8)!)
+      exit(2)
+    }
+    // The app writes its new state a moment later; wait for it, up to 2 s.
+    var waited = 0
+    while hidden() == before && waited < 2000 { usleep(100_000); waited += 100 }
+  }
+  print("{\"hidden\":\(hidden())}")
+case "dark":
+  typealias GetDark = @convention(c) () -> Bool
+  typealias SetDark = @convention(c) (Bool) -> Void
+  guard let sh = dlopen("/System/Library/PrivateFrameworks/SkyLight.framework/SkyLight", RTLD_NOW),
+        let gd = dlsym(sh, "SLSGetAppearanceThemeLegacy"),
+        let sd = dlsym(sh, "SLSSetAppearanceThemeLegacy") else {
+    FileHandle.standardError.write("appearance not available\n".data(using: .utf8)!)
+    exit(2)
+  }
+  let isDark = unsafeBitCast(gd, to: GetDark.self)
+  if args.count > 2 && args[2] == "toggle" { unsafeBitCast(sd, to: SetDark.self)(!isDark()) }
+  print("{\"dark\":\(isDark())}")
 default:
-  print("usage: displays get | displays set <0-100> [id] | displays power | displays lock")
+  print("usage: displays get | displays set <0-100> [id] | displays power | displays lock | displays icons [toggle] | displays dark [toggle]")
   exit(64)
 }

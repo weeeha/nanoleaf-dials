@@ -52,6 +52,14 @@ const files = {
   "actions/scene/moonlight.svg": svg(72, `<path d="M42 14a18 18 0 1 0 12 30a15 15 0 1 1-12-30z" fill="#9fb8ff"/><circle cx="52" cy="18" r="2.5" fill="#dfe8ff"/>`),
   // Aurora magic: green and violet bands.
   "actions/scene/aurora.svg": svg(72, `<path d="M8 38 C20 18, 30 46, 42 26 S60 22, 64 14" fill="none" stroke="#4be3a0" stroke-width="7" stroke-linecap="round"/><path d="M8 50 C22 32, 32 56, 46 38 S60 34, 64 28" fill="none" stroke="#a36bff" stroke-width="7" stroke-linecap="round"/>`),
+  // Desktop icons: a screen with a 2x2 grid of icons, crossed out when hidden.
+  "actions/icons/icon.svg": svg(20, `<rect x="10" y="14" width="52" height="40" rx="5" fill="none" stroke="#fff" stroke-width="5"/><rect x="20" y="23" width="9" height="9" fill="#fff"/><rect x="20" y="37" width="9" height="9" fill="#fff"/>`),
+  "actions/icons/shown.svg": svg(72, `<rect x="10" y="14" width="52" height="40" rx="5" fill="#2f6fd6"/><rect x="17" y="21" width="10" height="10" rx="2" fill="#f4f8ff"/><rect x="17" y="36" width="10" height="10" rx="2" fill="#f4f8ff"/><rect x="31" y="21" width="10" height="10" rx="2" fill="#f4f8ff"/>`),
+  "actions/icons/hidden.svg": svg(72, `<rect x="10" y="14" width="52" height="40" rx="5" fill="#2f6fd6"/><path d="M14 58L58 10" stroke="#2b2f38" stroke-width="8" stroke-linecap="round"/><path d="M14 58L58 10" stroke="#cfd6e4" stroke-width="4" stroke-linecap="round"/>`),
+  // Dark mode: a half-filled circle; sun look in light mode, moon look in dark.
+  "actions/darkmode/icon.svg": svg(20, `<circle cx="36" cy="36" r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M36 14a22 22 0 0 1 0 44z" fill="#fff"/>`),
+  "actions/darkmode/light.svg": svg(72, `<circle cx="36" cy="34" r="20" fill="#f4f8ff"/><path d="M36 14a20 20 0 0 1 0 40z" fill="#3a3f4b"/>`),
+  "actions/darkmode/dark.svg": svg(72, `<circle cx="36" cy="34" r="20" fill="#3a3f4b" stroke="#cfd6e4" stroke-width="3"/><path d="M36 14a20 20 0 0 1 0 40z" fill="#cfd6e4"/>`),
   "actions/lock/icon.svg": svg(20, `<rect x="16" y="32" width="40" height="30" rx="5" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 32v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#fff" stroke-width="5"/>`),
   "actions/lock/key.svg": svg(72, `<path d="M26 30v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#cfd6e4" stroke-width="5" stroke-linecap="round"/><rect x="18" y="30" width="36" height="26" rx="5" fill="#cfd6e4"/><circle cx="36" cy="41" r="3.5" fill="#2b2f38"/><rect x="34.5" y="42" width="3" height="7" rx="1.5" fill="#2b2f38"/>`),
   "plugin/category-icon.svg": svg(28, panels(["none", "none", "none"], "#fff")),

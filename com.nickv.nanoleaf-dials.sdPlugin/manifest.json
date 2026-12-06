@@ -143,6 +143,52 @@
           "FontSize": 11
         }
       ]
+    },
+    {
+      "Name": "Desktop Icons",
+      "UUID": "com.nickv.nanoleaf-dials.icons",
+      "Icon": "imgs/actions/icons/icon",
+      "Tooltip": "Key: hide or show the desktop icons (through the Hide Icons app).",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/icons/shown",
+          "Title": "Icons",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        },
+        {
+          "Image": "imgs/actions/icons/hidden",
+          "Title": "Icons",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        }
+      ]
+    },
+    {
+      "Name": "Dark Mode",
+      "UUID": "com.nickv.nanoleaf-dials.darkmode",
+      "Icon": "imgs/actions/darkmode/icon",
+      "Tooltip": "Key: switch macOS dark mode on or off.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/darkmode/light",
+          "Title": "Light",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        },
+        {
+          "Image": "imgs/actions/darkmode/dark",
+          "Title": "Dark",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        }
+      ]
     }
   ],
   "Category": "Nanoleaf Dials",
