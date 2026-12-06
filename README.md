@@ -13,6 +13,8 @@ and no button to hold on the controllers.
 | Temperature / Colour | turn = warm to cool white (2000 to 6500 K), press = flip the dial to colour (hue) | not on keys |
 | Brightness Steps | turn = 25, 50, 75, 100% (HomeClaw's menu levels), left past 25 = off, press or tap = on/off | not on keys |
 | Lock Screen | not on dials | locks the Mac now (Apple menu > Lock Screen) |
+| Desktop Icons | not on dials | hides or shows the desktop icons through the Hide Icons app (it must be running); the key shows the state |
+| Dark Mode | not on dials | switches macOS dark mode on or off; the key shows the state |
 | Display Brightness | turn = every display the Mac can dim (both LG UltraFine), together, 5% a click; press or tap = screens off (display sleep, like a hot corner), press again = on | not on keys |
 
 Each action has a "Lights" setting: **Studio** (default: every Nanoleaf light in
