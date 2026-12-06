@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nanoleaf Dials</title>
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+  </head>
+  <body>
+    <sdpi-item label="Lights">
+      <sdpi-select setting="target" datasource="getTargets" loading="Reading Apple Home..." default="room:Studio" hot-reload></sdpi-select>
+    </sdpi-item>
+    <sdpi-item label="How">
+      <p style="margin: 0; opacity: 0.8">
+        Goes through Apple Home with HomeClaw, so no pairing. "Studio" drives every Nanoleaf light in that room. If the
+        dial says "Not running", open HomeClaw.
+      </p>
+    </sdpi-item>
+  </body>
+</html>

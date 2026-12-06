@@ -1,0 +1,152 @@
+{
+  "Name": "Nanoleaf Dials",
+  "Version": "0.1.0.0",
+  "Author": "Nick V",
+  "Actions": [
+    {
+      "Name": "Brightness",
+      "UUID": "com.nickv.nanoleaf-dials.brightness",
+      "Icon": "imgs/actions/brightness/icon",
+      "Tooltip": "Dial: turn for brightness, press for on/off. Key: on/off.",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/brightness/key-off",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        },
+        {
+          "Image": "imgs/actions/brightness/key-on",
+          "TitleAlignment": "bottom",
+          "FontSize": 12
+        }
+      ],
+      "Encoder": {
+        "Icon": "imgs/actions/brightness/key-on",
+        "layout": "$B1",
+        "StackColor": "#1F3A2E",
+        "TriggerDescription": {
+          "Rotate": "Brightness",
+          "Push": "On / Off",
+          "Touch": "On / Off"
+        }
+      }
+    },
+    {
+      "Name": "Temperature / Colour",
+      "UUID": "com.nickv.nanoleaf-dials.color",
+      "Icon": "imgs/actions/color/icon",
+      "Tooltip": "Dial: turn for warm to cool white. Press to flip the dial to colour.",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/color/key"
+        }
+      ],
+      "Encoder": {
+        "Icon": "imgs/actions/color/key",
+        "layout": "$B2",
+        "StackColor": "#3A2E1F",
+        "TriggerDescription": {
+          "Rotate": "White (warm to cool) or colour",
+          "Push": "Switch white / colour",
+          "Touch": "Switch white / colour"
+        }
+      }
+    },
+    {
+      "Name": "Brightness Steps",
+      "UUID": "com.nickv.nanoleaf-dials.steps",
+      "Icon": "imgs/actions/steps/icon",
+      "Tooltip": "Dial: turn for 25, 50, 75, 100% (left past 25 is off), press for on/off.",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/steps/key"
+        }
+      ],
+      "Encoder": {
+        "Icon": "imgs/actions/steps/key",
+        "layout": "$B1",
+        "StackColor": "#1F3A2E",
+        "TriggerDescription": {
+          "Rotate": "25 / 50 / 75 / 100%",
+          "Push": "On / Off",
+          "Touch": "On / Off"
+        }
+      }
+    },
+    {
+      "Name": "Display Brightness",
+      "UUID": "com.nickv.nanoleaf-dials.displays",
+      "Icon": "imgs/actions/displays/icon",
+      "Tooltip": "Dial: turn for the brightness of all Mac displays together, press to turn the displays off or back on.",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/displays/key"
+        }
+      ],
+      "Encoder": {
+        "Icon": "imgs/actions/displays/key",
+        "layout": "$B1",
+        "StackColor": "#1F2A3A",
+        "TriggerDescription": {
+          "Rotate": "Brightness, 5% a step",
+          "Push": "Screens off / on",
+          "Touch": "Screens off / on"
+        }
+      }
+    },
+    {
+      "Name": "Scene",
+      "UUID": "com.nickv.nanoleaf-dials.scene",
+      "Icon": "imgs/actions/scene/icon",
+      "Tooltip": "Key: run an Apple Home scene.",
+      "PropertyInspectorPath": "ui/scene.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/scene/scene",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        }
+      ]
+    }
+  ],
+  "Category": "Nanoleaf Dials",
+  "CategoryIcon": "imgs/plugin/category-icon",
+  "CodePath": "bin/plugin.js",
+  "Description": "Dials for the Nanoleaf lights in Apple Home on a Stream Deck +: brightness, warm to cool white and colour, for the Studio or one light. Goes through HomeClaw; no pairing.",
+  "Icon": "imgs/plugin/marketplace",
+  "URL": "https://nanoleaf.me",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.5"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    }
+  ],
+  "Nodejs": {
+    "Version": "20",
+    "Debug": "enabled"
+  },
+  "UUID": "com.nickv.nanoleaf-dials"
+}

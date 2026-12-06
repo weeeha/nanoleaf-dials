@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+__pycache__/
+
+# Build output: `npm run build` and the swiftc line in the README make these.
+com.nickv.nanoleaf-dials.sdPlugin/bin/plugin.js
+com.nickv.nanoleaf-dials.sdPlugin/bin/plugin.js.map
+com.nickv.nanoleaf-dials.sdPlugin/bin/displays
+
+# Written by Stream Deck while the plugin runs.
+com.nickv.nanoleaf-dials.sdPlugin/logs/
+
+# Snapshots of the Stream Deck profiles taken before each profile script ran.
+# They stay on this Mac only.
+backups/
