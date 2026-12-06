@@ -126,6 +126,69 @@
           "FontSize": 11
         }
       ]
+    },
+    {
+      "Name": "Lock Screen",
+      "UUID": "com.nickv.nanoleaf-dials.lock",
+      "Icon": "imgs/actions/lock/icon",
+      "Tooltip": "Key: lock the Mac now.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/lock/key",
+          "Title": "Lock",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        }
+      ]
+    },
+    {
+      "Name": "Desktop Icons",
+      "UUID": "com.nickv.nanoleaf-dials.icons",
+      "Icon": "imgs/actions/icons/icon",
+      "Tooltip": "Key: hide or show the desktop icons (through the Hide Icons app). The key shows what a press will do.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/icons/hidden",
+          "Title": "Hide",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        },
+        {
+          "Image": "imgs/actions/icons/shown",
+          "Title": "Show",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        }
+      ]
+    },
+    {
+      "Name": "Dark Mode",
+      "UUID": "com.nickv.nanoleaf-dials.darkmode",
+      "Icon": "imgs/actions/darkmode/icon",
+      "Tooltip": "Key: switch macOS dark mode on or off. The key shows what a press will do.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/darkmode/moon",
+          "Title": "Dark",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        },
+        {
+          "Image": "imgs/actions/darkmode/sun",
+          "Title": "Light",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        }
+      ]
     }
   ],
   "Category": "Nanoleaf Dials",

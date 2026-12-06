@@ -123,3 +123,21 @@ test("scenes: each of Nick's four gets its own icon", () => {
   assert.equal(sceneLook("Netflix"), "scene");
   assert.equal(sceneLook(undefined), "scene");
 });
+
+import { darkMode, desktopIcons } from "../src/toggles.js";
+
+test("toggles call the helper and read back the state", async () => {
+  const calls: string[][] = [];
+  const run = async (args: string[]) => {
+    calls.push(args);
+    return args[0] === "icons" ? `{"hidden":${args[1] === "toggle"}}` : `{"dark":true}`;
+  };
+  assert.equal(await desktopIcons(run).read(), false);
+  assert.equal(await desktopIcons(run).toggle(), true);
+  assert.equal(await darkMode(run).toggle(), true);
+  assert.deepEqual(calls, [["icons"], ["icons", "toggle"], ["dark", "toggle"]]);
+});
+
+test("a toggle refuses output without its field", async () => {
+  await assert.rejects(desktopIcons(async () => `{"dark":true}`).read(), /unexpected output/);
+});
