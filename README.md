@@ -82,6 +82,7 @@ npx tsx scripts/check-light.ts   # real light: Studio +2% brightness, read back,
 - `scripts/add-lights-page.py` copies the Lights page into the "ClaudeCode" profile as a swipe page 2, with a backup first (Stream Deck must be quit; does nothing if already there)
 - `scripts/swap-general-dials.py` on the "General" profile, puts Display Brightness on dial 1 and Brightness Steps (Studio) on dial 2, replacing AirPods volume and mic, with a backup first (Stream Deck must be quit)
 - `scripts/add-general-lock-mic.py` on "General", key 5 (row 2, left) = Lock Screen, key 6 = Mic Mute Toggle's Toggle Mute, with a backup first (Stream Deck must be quit)
+- `scripts/add-general-icons-dark.py` on "General", key 1 = Desktop Icons and key 2 = Dark Mode, replacing Weather and Timer, with a backup first (Stream Deck must be quit)
 - `scripts/make-icons.mjs` regenerates the icons
 
 Logs: `com.nickv.nanoleaf-dials.sdPlugin/logs/`. If a dial says "Not running",
