@@ -12,6 +12,7 @@ and no button to hold on the controllers.
 | Brightness | turn = brightness, press or tap = on/off | on/off, shows the level |
 | Temperature / Colour | turn = warm to cool white (2000 to 6500 K), press = flip the dial to colour (hue) | not on keys |
 | Brightness Steps | turn = 25, 50, 75, 100% (HomeClaw's menu levels), left past 25 = off, press or tap = on/off | not on keys |
+| Lock Screen | not on dials | locks the Mac now (Apple menu > Lock Screen) |
 | Display Brightness | turn = every display the Mac can dim (both LG UltraFine), together, 5% a click; press or tap = screens off (display sleep, like a hot corner), press again = on | not on keys |
 
 Each action has a "Lights" setting: **Studio** (default: every Nanoleaf light in
@@ -78,6 +79,7 @@ npx tsx scripts/check-light.ts   # real light: Studio +2% brightness, read back,
 - `scripts/install-profile.py` adds the "Lights" profile (Stream Deck must be quit)
 - `scripts/add-lights-page.py` copies the Lights page into the "ClaudeCode" profile as a swipe page 2, with a backup first (Stream Deck must be quit; does nothing if already there)
 - `scripts/swap-general-dials.py` on the "General" profile, puts Display Brightness on dial 1 and Brightness Steps (Studio) on dial 2, replacing AirPods volume and mic, with a backup first (Stream Deck must be quit)
+- `scripts/add-general-lock-mic.py` on "General", key 5 (row 2, left) = Lock Screen, key 6 = Mic Mute Toggle's Toggle Mute, with a backup first (Stream Deck must be quit)
 - `scripts/make-icons.mjs` regenerates the icons
 
 Logs: `com.nickv.nanoleaf-dials.sdPlugin/logs/`. If a dial says "Not running",

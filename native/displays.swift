@@ -5,6 +5,7 @@
 //   displays get          -> [{"id":1,"main":true,"brightness":88}, ...]
 //   displays set <0-100>       -> sets every such display, then prints `get`
 //   displays set <0-100> <id>  -> sets that one display only
+//   displays lock              -> lock the screen now (same as Apple menu > Lock Screen)
 //   displays power             -> sleep all displays, or wake them if the main one is asleep;
 //                                 prints {"asleep":true|false} for the state it asked for
 import CoreGraphics
@@ -53,6 +54,15 @@ case "set":
   for (id, _) in dimmable() where (only == nil || only == id) && setB(id, level) != 0 { failed += 1 }
   printAll()
   exit(failed == 0 ? 0 : 1)
+case "lock":
+  typealias LockFn = @convention(c) () -> Void
+  guard let lh = dlopen("/System/Library/PrivateFrameworks/login.framework/Versions/Current/login", RTLD_NOW),
+        let lf = dlsym(lh, "SACLockScreenImmediate") else {
+    FileHandle.standardError.write("lock not available\n".data(using: .utf8)!)
+    exit(2)
+  }
+  unsafeBitCast(lf, to: LockFn.self)()
+  print("{\"locked\":true}")
 case "power":
   if CGDisplayIsAsleep(CGMainDisplayID()) != 0 {
     // Same as `caffeinate -u`: tell macOS the user is here, which wakes the screens.
@@ -69,6 +79,6 @@ case "power":
     exit(p.terminationStatus)
   }
 default:
-  print("usage: displays get | displays set <0-100> [id] | displays power")
+  print("usage: displays get | displays set <0-100> [id] | displays power | displays lock")
   exit(64)
 }

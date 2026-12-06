@@ -42,6 +42,8 @@ export type DisplaysApi = {
   setAll(level: number): Promise<Display[]>;
   /** Sleep every display, or wake them if they are asleep. Returns the new state. */
   togglePower(): Promise<{ asleep: boolean }>;
+  /** Lock the screen now. */
+  lock(): Promise<void>;
 };
 
 export function displaysApi(run: Runner = runHelper): DisplaysApi {
@@ -54,6 +56,9 @@ export function displaysApi(run: Runner = runHelper): DisplaysApi {
     },
     async togglePower() {
       return JSON.parse(await run(["power"]));
+    },
+    async lock() {
+      await run(["lock"]);
     },
   };
 }

@@ -126,6 +126,23 @@
           "FontSize": 11
         }
       ]
+    },
+    {
+      "Name": "Lock Screen",
+      "UUID": "com.nickv.nanoleaf-dials.lock",
+      "Icon": "imgs/actions/lock/icon",
+      "Tooltip": "Key: lock the Mac now.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/lock/key",
+          "Title": "Lock",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        }
+      ]
     }
   ],
   "Category": "Nanoleaf Dials",

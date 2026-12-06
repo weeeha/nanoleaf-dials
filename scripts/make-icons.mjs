@@ -52,6 +52,8 @@ const files = {
   "actions/scene/moonlight.svg": svg(72, `<path d="M42 14a18 18 0 1 0 12 30a15 15 0 1 1-12-30z" fill="#9fb8ff"/><circle cx="52" cy="18" r="2.5" fill="#dfe8ff"/>`),
   // Aurora magic: green and violet bands.
   "actions/scene/aurora.svg": svg(72, `<path d="M8 38 C20 18, 30 46, 42 26 S60 22, 64 14" fill="none" stroke="#4be3a0" stroke-width="7" stroke-linecap="round"/><path d="M8 50 C22 32, 32 56, 46 38 S60 34, 64 28" fill="none" stroke="#a36bff" stroke-width="7" stroke-linecap="round"/>`),
+  "actions/lock/icon.svg": svg(20, `<rect x="16" y="32" width="40" height="30" rx="5" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 32v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#fff" stroke-width="5"/>`),
+  "actions/lock/key.svg": svg(72, `<path d="M26 30v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#cfd6e4" stroke-width="5" stroke-linecap="round"/><rect x="18" y="30" width="36" height="26" rx="5" fill="#cfd6e4"/><circle cx="36" cy="41" r="3.5" fill="#2b2f38"/><rect x="34.5" y="42" width="3" height="7" rx="1.5" fill="#2b2f38"/>`),
   "plugin/category-icon.svg": svg(28, panels(["none", "none", "none"], "#fff")),
 };
 
