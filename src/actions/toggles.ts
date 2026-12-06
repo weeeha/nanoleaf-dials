@@ -3,8 +3,9 @@ import streamDeck, { action, type KeyDownEvent, SingletonAction, type WillAppear
 import { darkMode, desktopIcons, type Toggle } from "../toggles.js";
 
 /**
- * A key that flips a Mac setting and shows its state: state 0 is the everyday
- * look (icons shown, light mode), state 1 the other. The state is read again
+ * A key that flips a Mac setting. State 0 is the everyday
+ * setting (icons shown, light mode), state 1 the other; each state's image shows
+ * what a press will do (hide, show, dark, light). The state is read again
  * every few seconds while the key is on screen, so a change made from the
  * menu bar shows up too.
  */
